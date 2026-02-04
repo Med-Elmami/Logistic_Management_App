@@ -1,0 +1,55 @@
+{% extends 'scolarite_template/base_template.html' %}
+
+{% block page_title %}
+Gestion des Demandes de Documents
+{% endblock page_title %}
+
+{% block main_content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Liste des demandes</h3>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Étudiant</th>
+                            <th>Document demandé</th>
+                            <th>Message</th>
+                            <th>Statut Actuel</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for demande in demandes_all %}
+                        <tr>
+                            <td>{{ demande.student_id.admin.first_name }} {{ demande.student_id.admin.last_name }}</td>
+                            <td>{{ demande.get_type_document_display }}</td>
+                            <td>{{ demande.message_etudiant }}</td>
+                            <td>
+                                {% if demande.status == 'EN_ATTENTE' %}
+                                    <span class="text-warning font-weight-bold">En attente</span>
+                                {% elif demande.status == 'PRET' %}
+                                    <span class="text-success font-weight-bold">Prêt / Signé</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if demande.status == 'EN_ATTENTE' %}
+                                <a href="{% url 'update_demande_status' demande.id 'PRET' %}" class="btn btn-success btn-sm">
+                                    <i class="fas fa-check"></i> Marquer comme Prêt
+                                </a>
+                                {% else %}
+                                <button class="btn btn-secondary btn-sm" disabled>Traité</button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock main_content %}

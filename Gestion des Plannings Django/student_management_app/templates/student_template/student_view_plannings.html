@@ -1,0 +1,90 @@
+{% extends 'student_template/base_template.html' %}
+{% block page_title %}{{ page_title }}{% endblock page_title %}
+
+{% block main_content %}
+
+<section class="content">
+    <div class="container-fluid">
+        {# ... (Vos messages flash et debug info si vous en avez) ... #}
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">{{ page_title }} - {{ student_course_name }}</h3>
+                        <div class="card-tools">
+                            {# --- AJOUT DU BOUTON D'EXPORTATION PDF ICI --- #}
+                            <a href="{% url 'export_planning_pdf' %}" class="btn btn-tool btn-sm bg-success text-white">
+                                <i class="fas fa-file-pdf"></i> Exporter en PDF
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Créneau Horaire / Jour</th> {# Nouvelle cellule d'angle #}
+                                        {% for day in days %} {# Boucle sur les JOURS pour les COLONNES #}
+                                            <th>{{ day }}</th>
+                                        {% endfor %}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for time_slot in time_slots %} {# Boucle sur les CRÉNEAUX HORAIRES pour les LIGNES #}
+                                        <tr>
+                                            <td><strong>{{ time_slot }}</strong></td> {# Première cellule de la ligne : le créneau horaire #}
+                                            {% for day in days %} {# Boucle sur les JOURS pour les COLONNES de données #}
+                                                <td>
+                                                    {# Logique pour afficher le planning à ce créneau et ce jour #}
+                                                    {% for planning in plannings %}
+                                                        {% if planning.day == day and planning.time_slot == time_slot %}
+                                                            <div class="planning-entry">
+                                                                <strong>{{ planning.subject }}</strong><br>
+
+                                                                {% if planning.class_type or planning.location %}(
+                                                                    {% if planning.class_type %}
+                                                                        {{ planning.class_type }}
+                                                                {% endif %}
+                                                                {% if planning.location %}
+                                                                    {% if planning.class_type %} {# Ajoute un espace si le type de cours est aussi affiché #}
+                                                                        &nbsp;
+                                                                    {% endif %}
+                                                                    à {{ planning.location }}
+                                                                {% endif %}
+                                                                )
+                                                                {% endif %}
+                                                                <br>
+                                                                {% if planning.professor %}
+                                                                    <small>Prof: {{ planning.professor.admin.first_name }} {{ planning.professor.admin.last_name }}</small>
+                                                                {% endif %}
+                                                            </div>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                </td>
+                                            {% endfor %}
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock main_content %}
+
+{% block custom_js %}
+<style>
+    .planning-entry {
+        border: 1px solid #ccc;
+        padding: 5px;
+        margin-bottom: 5px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+    }
+</style>
+{% endblock custom_js %}

@@ -1,0 +1,33 @@
+/* static/css/custom_hod.css */
+
+/* Couleur de fond globale de la sidebar */
+.main-sidebar {
+    /* Un vert très foncé, par exemple une nuance de vert forêt ou vert armée */
+    background-color: #1a431a !important; /* Exemple d'un vert forêt très foncé */
+    /* Autres options possibles de vert très foncé: */
+    /* background-color: #0d4d42 !important; */ /* Vert bouteille */
+    /* background-color: #2e8b57 !important; */ /* Vert mer foncé */
+}
+
+/* Couleur du texte et des icônes dans la sidebar pour assurer la lisibilité sur un fond sombre */
+.main-sidebar .nav-link,
+.main-sidebar .brand-text,
+.main-sidebar .user-panel .info a {
+    color: #f8faf80d !important; /* Blanc cassé */
+}
+
+/* Couleur du texte des en-têtes de section si vous en avez (ex: "MAIN NAVIGATION") */
+.main-sidebar .nav-header {
+    color: #ccc !important; /* Gris clair */
+}
+
+/* Couleur de fond et texte de l'élément de menu actif (case sélectionnée) */
+.main-sidebar .nav-item .nav-link.active {
+    background-color: #ffb74d !important; /* Un orange clair */
+    color: #343a40 !important; /* Texte gris foncé pour la lisibilité sur fond clair */
+}
+
+/* Assurez-vous que l'icône de l'élément actif est également de couleur sombre si le texte est sombre */
+.main-sidebar .nav-item .nav-link.active i.nav-icon {
+    color: #343a40 !important;
+}

@@ -1,0 +1,112 @@
+{% load static %}
+
+<aside class="main-sidebar elevation-4" style="background-color:rgba(23, 83, 33, 0.99); text-color: #eeeeee;">
+      <style>
+          /* Couleur du texte et des icônes pour les liens de navigation par défaut */
+          .sidebar-mini .main-sidebar .nav-link {
+          color: #f8f9fa !important; /*
+      </style>
+      <!-- Brand Logo -->
+      <a href="{% url 'admin_home' %}" class="brand-link">
+        <img src="{% static 'dist/img/Gemini_Generated_Image_37g1en37g1en37g1.png' %}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3"
+            style="opacity: .8">
+        <span style="color: yellow;" class="brand-text font-weight-light">  <strong>INFO DEP</strong></span>
+      </a>
+
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <!-- Sidebar user panel (optional) -->
+        <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+          <div class="image">
+            <img src="{% static 'dist/img/user2-160x160.jpg' %}" class="img-circle elevation-2" alt="User Image">
+          </div>
+          <div class="info">
+            <a href="{% url 'staff_profile' %}" class="d-block">{{ user.first_name }} {{ user.last_name }}</a>
+          </div>
+        </div>
+
+        <!-- Sidebar Menu -->
+        <nav class="mt-2">
+          <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+            <!-- Add icons to the links using the .nav-icon class
+                with font-awesome or any other icon font library -->
+            
+            <li class="nav-item">
+              {% url 'staff_home' as staff_home %}
+              <a href="{{ staff_home }}" class="nav-link {% if request.path == staff_home %} active {% endif %}">
+                <i class="nav-icon fas fa-tachometer-alt"></i>
+                <p>
+                  Accueil
+                  {% comment %} <span class="right badge badge-danger">New</span> {% endcomment %}
+                </p>
+              </a>
+            </li>
+            <li class="nav-item">
+              {% url 'staff_profile' as staff_profile %}
+              <a href="{{ staff_profile }}" class="nav-link {% if request.path == staff_profile %} active {% endif %}">
+                <i class="nav-icon fas fa-user-graduate"></i>
+                <p>
+                  Mon Profile
+                  {% comment %} <span class="right badge badge-danger">New</span> {% endcomment %}
+                </p>
+              </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'my_plannings' %}" class="nav-link {% if request.path == '/my_plannings/' %}active{% endif %}">
+                    <i class="nav-icon fas fa-calendar-alt"></i> {# Icône de calendrier ou d'emploi du temps #}
+                    <p>Emploi du temps</p>
+                </a>
+            </li>
+
+            {# Dans staff_template/sidebar.html #}
+
+<li class="nav-item">
+    <a href="{% url 'staff_correction_status' %}" class="nav-link">
+        <i class="nav-icon fas fa-clipboard-check"></i> {# Icône pour le suivi #}
+        <p>État de correction</p>
+    </a>
+</li>
+
+         
+
+            <li class="nav-item">
+              {% url 'staff_update_attendance' as staff_update_attendance %}
+              <a href="{{ staff_update_attendance }}" class="nav-link {% if request.path == staff_update_attendance %} active {% endif %}">
+                <i class="nav-icon fas fa-calendar-alt"></i>
+                <p>
+                  Voir la Présence
+                  {% comment %} <span class="right badge badge-danger">New</span> {% endcomment %}
+                </p>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              {% url 'staff_add_result' as staff_add_result %}
+              <a href="{{ staff_add_result }}" class="nav-link {% if request.path == staff_add_result %} active {% endif %}">
+                <i class="nav-icon fas fa-tasks"></i>
+                <p>
+                  Ajouter des Notes
+                  {% comment %} <span class="right badge badge-danger">New</span> {% endcomment %}
+                </p>
+              </a>
+            </li>
+
+            
+
+            <li class="nav-item">
+              {% url 'staff_feedback' as staff_feedback %}
+              <a href="{{ staff_feedback }}" class="nav-link {% if request.path == staff_feedback %} active {% endif %}">
+                <i class="nav-icon fas fa-comments"></i>
+                <p>
+                  Contater Admin
+                  {% comment %} <span class="right badge badge-danger">New</span> {% endcomment %}
+                </p>
+              </a>
+            </li>
+
+          </ul>
+        </nav>
+        <!-- /.sidebar-menu -->
+      </div>
+      <!-- /.sidebar -->
+    </aside>

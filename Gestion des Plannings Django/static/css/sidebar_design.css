@@ -1,0 +1,85 @@
+/* Variables personnalisées pour un vert foncé */
+:root {
+    --custom-sidebar-bg: #00564e; /* Vert foncé pour le fond principal */
+    --custom-sidebar-hover: #003d37; /* Vert plus foncé pour le survol/actif */
+    --custom-sidebar-text: #ffffff; /* Texte blanc */
+    --custom-sidebar-text-muted: rgba(255, 255, 255, 0.8); /* Texte blanc légèrement transparent */
+}
+
+/* ------------------------------------------- */
+/* Surcharge des styles de la Sidebar AdminLTE */
+/* ------------------------------------------- */
+
+/* Couleur de fond du conteneur principal de la sidebar */
+.main-sidebar.sidebar-dark-primary { /* Cible la classe de thème d'AdminLTE pour une meilleure spécificité */
+    background-color: var(--custom-sidebar-bg) !important;
+}
+
+/* Pseudo-élément ou barre verticale latérale qu'AdminLTE pourrait utiliser */
+.main-sidebar::before {
+    background-color: var(--custom-sidebar-bg) !important;
+}
+
+/* Style de l'en-tête (logo et titre de l'application) */
+.brand-link {
+    background-color: var(--custom-sidebar-hover) !important; /* Couleur plus foncée pour le bandeau */
+    color: var(--custom-sidebar-text) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+.brand-link .brand-text {
+    color: var(--custom-sidebar-text) !important;
+}
+/* Pour les logos sombres sur fond clair, les rendre blancs sur fond foncé */
+.brand-link .brand-image {
+    filter: brightness(0) invert(1); 
+}
+
+/* Styles des liens de navigation par défaut */
+.nav-sidebar .nav-link {
+    color: var(--custom-sidebar-text-muted) !important;
+}
+.nav-sidebar .nav-icon {
+    color: var(--custom-sidebar-text) !important;
+}
+
+/* Styles des liens de navigation au survol */
+.nav-sidebar .nav-link:hover {
+    background-color: var(--custom-sidebar-hover) !important;
+    color: var(--custom-sidebar-text) !important;
+}
+
+/* Styles du lien de navigation actif (la page courante) */
+.nav-sidebar .nav-link.active {
+    background-color: var(--custom-sidebar-hover) !important;
+    color: var(--custom-sidebar-text) !important;
+    border-left-color: transparent !important; /* Réinitialise une bordure gauche si présente */
+}
+/* Pour le pseudo-élément actif si AdminLTE l'utilise */
+.nav-sidebar .nav-link.active::before {
+    background-color: transparent !important;
+}
+
+/* Styles pour les éléments de sous-menu (nav-treeview) */
+.nav-treeview .nav-item .nav-link {
+    background-color: transparent !important; /* Reste transparent pour montrer le fond de la sidebar */
+    color: var(--custom-sidebar-text-muted) !important;
+}
+
+/* Styles pour les éléments de sous-menu au survol/actif */
+.nav-treeview .nav-item .nav-link:hover,
+.nav-treeview .nav-item .nav-link.active {
+    background-color: rgba(0, 0, 0, 0.1) !important; /* Léger survol/actif transparent */
+    color: var(--custom-sidebar-text) !important;
+}
+
+/* Style de la barre de défilement (si vous utilisez Overlayscrollbars avec AdminLTE) */
+.main-sidebar .os-scrollbar-vertical .os-scrollbar_track,
+.main-sidebar .os-scrollbar-vertical .os-scrollbar_handle {
+    background: rgba(255, 255, 255, 0.2) !important;
+}
+.main-sidebar .os-scrollbar-vertical .os-scrollbar_handle:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+}
+/* ------------------------------------------- */
+/* Fin de la surcharge */
+/* ------------------------------------------- */

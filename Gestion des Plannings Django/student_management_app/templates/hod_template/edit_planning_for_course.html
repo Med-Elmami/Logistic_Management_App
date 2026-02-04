@@ -1,0 +1,116 @@
+{% extends 'hod_template/base_template.html' %}
+{% block page_title %}{{ page_title }}{% endblock page_title %}
+
+{% block main_content %}
+
+<section class="content">
+    <div class="container-fluid">
+
+        {% if messages %}
+        <div class="form-group">
+            <div class="col-12">
+                {% for message in messages %}
+                {% if message.tags == "error" %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert" style="margin-top: 10px;">
+                    {{ message }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {% elif message.tags == "success" %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert" style="margin-top: 10px;">
+                    {{ message }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">{{ page_title }}</h3>
+                    </div>
+                    <div class="card-body">
+                        <h4>Spécialité : <strong>{{ course.course_name }}</strong></h4>
+
+                        <div class="card card-info card-outline">
+                            <div class="card-header">
+                                <h3 class="card-title">Ajouter/Modifier l'emploi</h3>
+                            </div>
+                            <form action="{% url 'save_planning_for_course' %}" method="post">
+                                {% csrf_token %}
+                                <div class="card-body">
+                                    {{ form.as_p }} {# Affiche tous les champs du formulaire #}
+                                    <input type="hidden" name="course_id" value="{{ course.id }}">
+                                </div>
+                                <div class="card-footer">
+                                    <button type="submit" class="btn btn-primary">Enregistrer le cours</button>
+                                </div>
+                            </form>
+                        </div>
+                        <br>
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Heure \ Jour</th>
+                                        {% for day in days %}
+                                            <th>{{ day }}</th>
+                                        {% endfor %}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for time_slot in time_slots %}
+                                        <tr>
+                                            <th>{{ time_slot }}</th>
+                                            {% for day in days %}
+                                                <td>
+                                                    {% for planning in plannings %}
+                                                        {% if planning.day == day and planning.time_slot == time_slot %}
+                                                            <div class="planning-entry">
+                                                                <strong>{{ planning.subject }}</strong><br>
+                                                                ({{ planning.class_type }} at {{ planning.location }})<br>
+                                                                <small>
+                                                                    <a href="{% url 'edit_student_planning' planning.id %}" class="btn btn-sm btn-warning"><i class="fas fa-edit"> Modif</i></a>
+                                                                    <a href="{% url 'delete_student_planning' planning.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this planning entry?');"><i class="fas fa-trash"> Supp</i></a>
+                                                                </small>
+                                                            </div>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                </td>
+                                            {% endfor %}
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</section>
+
+{% endblock main_content %}
+
+{% block custom_js %}
+<style>
+    .planning-entry {
+        border: 1px solid #ccc;
+        padding: 5px;
+        margin-bottom: 5px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+    }
+    .planning-entry .btn {
+        margin-top: 5px;
+    }
+</style>
+{% endblock custom_js %}

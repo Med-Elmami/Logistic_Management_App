@@ -1,0 +1,49 @@
+{% extends 'student_template/base_template.html' %}
+{% block page_title %}
+    Mon Assiduité
+{% endblock page_title %}
+{% block main_content %}
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <h3 class="card-title">Mon Rapport d'Assiduité</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Matière</th>
+                                            <th>Date</th>
+                                            <th>Statut</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for record in attendance_records %}
+                                            <tr>
+                                                <td>{{ record.subject_name }}</td>
+                                                <td>{{ record.attendance_date|date:"d/m/Y" }}</td>
+                                                <td>
+                                                    {% if record.status == "Présent" %}
+                                                        <span class="badge badge-success">{{ record.status }}</span>
+                                                    {% elif record.status == "Absent" %}
+                                                        <span class="badge badge-danger">{{ record.status }}</span>
+                                                    {% else %}
+                                                        <span class="badge badge-secondary">{{ record.status }}</span>
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock main_content %}

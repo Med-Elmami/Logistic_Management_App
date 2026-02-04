@@ -1,0 +1,70 @@
+{% extends 'staff_template/base_template.html' %}
+{% load static %}
+{% load custom_filters %} {# N'oubliez pas de charger votre filtre personnalisé #}
+
+{% block page_title %}
+  {{ page_title }}
+{% endblock page_title %}
+
+{% block main_content %}
+
+<section class="content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card card-primary">
+          <div class="card-header">
+            <h3 class="card-title">Mon Emploi du Temps Hebdomadaire</h3>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              {% for day in days_order %}
+                <div class="col-md-6 col-lg-4 col-xl-3 mb-4"> {# Ajustez la taille des colonnes pour la réactivité #}
+                  <div class="card card-outline card-secondary h-100">
+                    <div class="card-header">
+                      <h5 class="card-title text-center w-100">
+                        <i class="fas fa-calendar-day"></i> {{ day }}
+                      </h5>
+                    </div>
+                    <div class="card-body">
+                      {% if weekly_planning_organized|get_item:day %}
+                        {% for planning in weekly_planning_organized|get_item:day %}
+                          <div class="callout callout-info">
+                            <h5>
+                                {# Affiche directement le champ time_slot comme il est stocké #}
+                                {{ planning.time_slot }}
+                            </h5>
+                            <p>
+                                <strong>Matière:</strong> {{ planning.subject }}<br> {# Utilisation de 'subject' car c'est un CharField #}
+                                <strong>Titre:</strong> {{ planning.title }}<br>
+                                {% if planning.description %}
+                                  <small>Description: {{ planning.description }}</small><br>
+                                {% endif %}
+                                {% if planning.class_type %}
+                                  <strong>Type de Cours:</strong> {{ planning.class_type }}<br>
+                                {% endif %}
+                                {% if planning.location %}
+                                  <strong>Salle:</strong> {{ planning.location }}
+                                {% endif %}
+                            </p>
+                          </div>
+                        {% endfor %}
+                      {% else %}
+                        <p class="text-muted text-center">Pas de cours programmé pour ce jour.</p>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock main_content %}
+
+{% block custom_js %}
+{% endblock custom_js %}

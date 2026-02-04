@@ -1,0 +1,415 @@
+/* Variables for colors */
+:root {
+    --main-green: #30cb9add; /* Primary green from the design */
+    --dark-green: #25a079; /* Darker green for hover/accents */
+    --text-color: #555;
+    --dark-text: #333;
+    --white: #fff;
+    --black: #000;
+    --card-bg: #ffffff; /* Background for the login card */
+    --shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Base Body Styles for the overall background */
+body.login-body {
+    margin: 0;
+    font-family: Arial, sans-serif; /* Keep consistent font */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Prevent scrollbars */
+    position: relative;
+    /* Remove default Bootstrap background if any */
+    background-color: transparent !important; 
+}
+
+/* Background Image with Blur Effect */
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Replace with your actual background image path */
+    background: url("{% static '/images/IMG_7584.jpg' %}") no-repeat center center/cover;
+    filter: blur(8px);
+    -webkit-filter: blur(8px);
+    z-index: -1; /* Place behind content */
+}
+
+/* Main Wrapper for Centering the Login Card */
+.login-wrapper {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Custom Login Card Styles */
+.login-card.custom-card {
+    background-color: var(--card-bg);
+    padding: 20px; /* Adjust padding as needed */
+    border-radius: 10px;
+    box-shadow: 0 5px 20px var(--shadow-color);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    padding-top: 60px; /* Space for the globe icon */
+    /* Override Bootstrap card default styles if necessary */
+    border: none !important; 
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Green Angled Shape at the Top of the Card */
+.login-card.custom-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 150px; /* Height of the green shape */
+    background-color: var(--main-green);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 0% 100%); /* Angled shape */
+    z-index: 0;
+}
+
+/* Header Globe Icon */
+.header-icon {
+    position: absolute;
+    top: 70px;
+    left: 50%; 
+    transform: translateX(-50%);
+    background-color: var(--white);
+    color: var(--main-green);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1; /* Above the green shape */
+}
+
+.header-icon .custom-header-img {
+    max-width: 150px;   /* Diminuez cette valeur (par exemple, de 60px à 40px) */
+    max-height: 150px;  /* Diminuez cette valeur (par exemple, de 60px à 40px) */
+    object-fit: contain; /* S'assure que l'image est contenue sans être déformée */
+    display: block;      /* Important pour enlever tout espace supplémentaire */
+}
+.header-icon .custom-header-image {
+    max-width: 190px !important;   /* Testez avec !important si ça ne marche pas */
+    max-height: 190px !important;  /* Testez avec !important si ça ne marche pas */
+    object-fit: contain;
+    display: block;
+}
+
+
+
+/* Form Title (e.g., "Green Login Form") */
+.form-title {
+    color: var(--dark-text);
+    margin-top: 30px;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+    font-weight: bold;
+    font-family: 'Georgia', serif; /* Simulates the specific font in the image */
+    position: relative;
+    z-index: 1;
+}
+
+/* Style for the card-body, adjusting padding to match design */
+.login-card-body {
+    padding: 0 20px 20px 20px !important; /* Adjust padding for inner content */
+}
+
+/* "Sign in to Student Management System" text */
+.login-box-msg {
+    color: var(--text-color);
+    margin-bottom: 25px; /* More space below */
+    font-size: 0.95em;
+    position: relative;
+    z-index: 1;
+}
+
+/* Input Group adjustments */
+.login-form-custom .input-group {
+    position: relative;
+    margin-bottom: 25px;
+    /* To ensure icons are within the input-group-append */
+    display: flex; 
+    align-items: center;
+}
+
+/* Styling the input fields */
+.login-form-custom .form-control {
+    width: 100% !important; /* Ensure it takes full width */
+    padding: 12px 12px 12px 45px !important; /* Padding for icon */
+    border: 1px solid #ddd !important;
+    border-radius: 5px !important;
+    font-size: 1em !important;
+    box-sizing: border-box !important;
+    outline: none !important;
+    background-color: var(--white) !important;
+    color: var(--dark-text) !important;
+    box-shadow: none !important; /* Remove Bootstrap shadow */
+}
+
+.login-form-custom .form-control:focus {
+    border-color: var(--main-green) !important;
+    box-shadow: 0 0 0 2px rgba(48, 203, 153, 0.2) !important;
+}
+
+/* Styling the input-group-text for icons */
+.login-form-custom .input-group-text {
+    background-color: transparent !important;
+    border: none !important;
+    position: absolute; /* Position icons inside input */
+    left: 0;
+    height: 15%; /* Make icon container full height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px; /* Space around icon */
+    color: var(--main-green); /* Icon color */
+    font-size: 1.1em;
+    z-index: 2; /* Ensure icon is above input */
+}
+
+/* Hide the default span for font awesome within input-group-text if not needed */
+.input-group-append .input-group-text span.fas {
+    /* These spans are already fine, just make sure they are within the input-group-text */
+}
+
+
+/* Form Options (Show Password / Forgot Password) */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 0.9em;
+    padding: 0 20px; /* Adjust padding to match form */
+}
+
+/* Show Password Checkbox */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+}
+
+.styled-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--text-color);
+    border-radius: 3px;
+    margin-right: 8px;
+    cursor: pointer;
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.styled-checkbox:checked {
+    background-color: var(--main-green);
+    border-color: var(--main-green);
+}
+
+.styled-checkbox:checked::before {
+    content: '\2713'; /* Checkmark Unicode */
+    display: block;
+    color: var(--white);
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+}
+
+.checkbox-group label {
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* Keep Me Signed In Switch */
+.keep-signed-in {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Aligned left in design */
+    margin-bottom: 30px;
+    padding-left: 20px; /* Indent to match design */
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 20px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--main-green);
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px var(--main-green);
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+.slider.round {
+    border-radius: 20px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+.keep-signed-in label {
+    color: var(--text-color);
+    font-size: 0.9em;
+}
+
+/* Custom Login Button */
+.login-button-custom {
+    background-color: var(--main-green) !important; /* Override Bootstrap primary color */
+    color: var(--black) !important; /* Text color is black on green */
+    padding: 12px 20px !important;
+    border: 1px solid var(--main-green) !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    font-size: 1.2em !important;
+    font-weight: bold !important;
+    width: 100% !important;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+    margin-bottom: 20px; /* Space before copyright */
+}
+
+.login-button-custom:hover {
+    background-color: var(--dark-green) !important;
+    border-color: var(--dark-green) !important;
+    color: var(--white) !important; /* Text color becomes white on hover */
+}
+
+/* Copyright Text */
+.copyright {
+    margin-top: 20px; /* Adjusted margin-top for bottom positioning */
+    font-size: 0.8em;
+    color: var(--text-color);
+    position: relative; /* Ensure it's above the green shape */
+    z-index: 1;
+}
+
+/* Adjustments for Django Messages */
+.alert {
+    margin-top: 15px !important;
+    padding: 10px !important;
+    font-size: 0.9em !important;
+}
+.alert-danger {
+    background-color: #f8d7da !important;
+    color: #721c24 !important;
+    border-color: #f5c6cb !important;
+}
+.alert-success {
+    background-color: #d4edda !important;
+    color: #155724 !important;
+    border-color: #c3e6cb !important;
+}
+.alert .close {
+    color: inherit !important;
+    opacity: 0.5 !important;
+}
+
+/* Hide default login-box elements that are not in the design */
+.login-box {
+    box-shadow: none !important; /* Remove any box-shadow from login-box */
+}
+
+/* Ensure the login box doesn't have default margin from AdminLTE */
+body.login-page .login-box, body.login-page .register-box {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+
+.my-custom-sidebar {
+    background-color: var(--main-green); /* Utilise le vert foncé principal */
+    /* ... autres styles ... */
+}
+
+/* En-tête de la sidebar (Logo/Nom de l'application) */
+.sidebar-header {
+    /* Utilise un vert encore plus foncé pour le header */
+    background-color: var(--dark-green);
+    /* ... autres styles ... */
+}
+
+/* Navigation principale et liens */
+.nav-link:hover {
+    background-color: var(--dark-green); /* Vert foncé au survol */
+    /* ... autres styles ... */
+}
+
+.nav-link.active {
+    background-color: var(--dark-green); /* Fond vert foncé pour l'élément actif */
+    /* ... autres styles ... */
+}
+
+/* Sous-menus (nav-treeview) */
+.nav-treeview .nav-item .nav-link:hover,
+.nav-treeview .nav-item .nav-link.active {
+    background-color: rgba(0, 0, 0, 0.15); /* Conserve un survol légèrement transparent sur un fond vert foncé */
+    /* ... autres styles ... */
+}

@@ -1,0 +1,78 @@
+{% extends 'student_template/base_template.html' %}
+
+{% block page_title %}
+    Result
+{% endblock page_title %}
+
+{% block main_content %}
+
+{% load static %}
+
+<section class="content">
+        <div class="container-fluid">
+
+            
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <h3 class="card-title">Result</h3>
+                        </div>
+
+                        <div class="card-body">
+                           <div class="table-responsive">
+                                <table class="table">
+                                    <thead class="thead-light">
+                                    <tr>
+                                        <th>#ID</th>
+                                        <th>Matière</th>
+                                        <th>Controle Continue</th>
+                                        <th>Controle finale</th>
+                                        <th>Moyenne de matiére</th>
+                                        <th>Status</th>
+                                    </tr>
+                                    </thead>
+                                    
+                                    {% for row in student_result %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                    <td>{{ row.subject.subject_name }}</td>
+                    <td>{{ row.assignment_marks }}</td>
+                    <td>{{ row.exam_marks }}</td>
+                    <td>
+                        {# Affichage de la moyenne déjà calculée et stockée dans le modèle #}
+                        {% if row.final_grade is not None %}
+                            {{ row.final_grade|floatformat:"2" }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td>
+                        {# Affichage du statut calculé et sauvegardé par le backend #}
+                        {% if row.status == "Validé" %}
+                            <span class="badge badge-success">{{ row.status }}</span>
+                        {% elif row.status == "Non validé" %}
+                            <span class="badge badge-danger">{{ row.status }}</span>
+                        {% else %}
+                            <span class="badge badge-warning">{{ row.status }}</span>
+                        {% endif %}
+                    </td>
+                                    </tr>
+                                    {% endfor %}
+                                </table>
+                            </div>
+                        </div>
+                        <!-- /.card-body -->
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /.container-fluid -->
+      </section>
+
+  {% endblock main_content %}
+
+{% block custom_js %}
+
+{% endblock custom_js %}

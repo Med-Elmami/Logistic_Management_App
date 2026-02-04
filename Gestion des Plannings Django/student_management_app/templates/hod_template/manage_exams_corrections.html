@@ -1,0 +1,297 @@
+{% extends 'hod_template/base_template.html' %}
+{% load static %}
+{% load custom_filters %} {# N'oubliez pas si vous utilisez des filtres perso #}
+
+{% block page_title %}
+  {{ page_title }}
+{% endblock page_title %}
+
+{% block main_content %}
+
+<section class="content">
+  <div class="container-fluid">
+    {% include 'includes/messages.html' %} {# Pour afficher les messages de Django #}
+
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card card-info">
+          <div class="card-header">
+            <h3 class="card-title">Dépôts de Sujets d'Examen</h3>
+            {# DÉBUT DU BLOC AJOUTÉ POUR LE BOUTON #}
+            <div class="card-tools">
+              <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                <i class="fas fa-minus"></i>
+              </button>
+              <button type="button" class="btn btn-tool" style=" color: green;" data-toggle="modal" data-target="#addExamSubmissionModal"> 
+                <i class="fas fa-plus"></i> Ajouter Suivi Examen {# Texte du bouton mis à jour pour plus de clarté #}
+              </button>
+            </div>
+        <div class="card-body" style="background-color: white; color: black;">
+            <table id="exam_submissions_table" class="table table-bordered table-striped">
+              <thead>
+                <tr>
+                   <th>Titre Examen</th>
+                  <th>Matière</th>
+                  <th>Professeur</th>
+                  
+                  <th>Date Dépôt</th>
+                  <th>Statut</th>
+                  <th>Notes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for submission in submitted_exams %}
+                  <tr>
+                    <td>{{ submission.exam_title }}</td>
+                    <td>{{ submission.subject.subject_name }}</td>
+                    <td>{{ submission.professor.admin.first_name }} {{ submission.professor.admin.last_name }}</td>
+                    
+                    </td>
+                    <td>{{ submission.submission_date|date:"d M Y H:i" }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if submission.status == 'Déposé' %}badge-success
+                            {% else %}badge-warning
+                            {% endif %}">
+                            {{ submission.status }}
+                        </span>
+                    </td>
+                    <td>{{ submission.notes|default_if_none:"-" }}</td>
+                    <td>
+                        <form action="{% url 'admin_update_exam_submission_status' submission.id %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <select name="status" class="form-control form-control-sm" style="width: auto; display: inline-block;">
+                                {% for choice_val, choice_label in submission.STATUS_CHOICES %}
+                                    <option value="{{ choice_val }}" {% if submission.status == choice_val %}selected{% endif %}>{{ choice_label }}</option>
+                                {% endfor %}
+                            </select>
+                            
+                            
+                            <button type="submit" class="btn btn-sm btn-primary mt-1">Mettre à jour</button>
+                        </form>
+                    </td>
+                  </tr>
+                {% empty %}
+                  <tr><td colspan="8" class="text-center">Aucun sujet d'examen déposé pour l'instant.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {# NOUVEAU MODAL pour "Ajouter un Suivi de Dépôt de Sujet" (sans fichier) #}
+        <div class="modal fade" id="addExamSubmissionModal" tabindex="-1" role="dialog" aria-labelledby="addExamSubmissionModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addExamSubmissionModalLabel">Ajouter un Suivi de Dépôt de Sujet</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    {# L'action du formulaire pointera toujours vers 'admin_add_exam_submission' #}
+                    {# Retrait de 'enctype="multipart/form-data"' car plus de fichier #}
+                    <form action="{% url 'admin_add_exam_submission' %}" method="post">
+                        {% csrf_token %}
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label for="id_exam_title">Titre de l'examen</label>
+                                <input type="text" name="exam_title" id="id_exam_title" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="id_subject_exam">Matière</label>
+                                <select name="subject_id" id="id_subject_exam" class="form-control">
+                                    {% for subject in subjects %} {# Assurez-vous que 'subjects' est passé au contexte de la vue #}
+                                        <option value="{{ subject.id }}">{{ subject.subject_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="id_professor_exam">Professeur</label>
+                                <select name="professor_id" id="id_professor_exam" class="form-control">
+                                    {% for professor in professors %} {# Assurez-vous que 'professors' est passé au contexte de la vue #}
+                                        <option value="{{ professor.id }}">{{ professor.admin.first_name }} {{ professor.admin.last_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="id_submission_date">Date de dépôt</label>
+                                <input type="datetime-local" name="submission_date" id="id_submission_date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="id_status_exam">Statut</label>
+                                <select name="status" id="id_status_exam" class="form-control" required>
+                                    {# Vous devez passer les STATUS_CHOICES de votre modèle ExamSubjectSubmission au contexte #}
+                                    {# Ou les définir ici en dur si elles sont statiques et ne changent pas #}
+                                    <option value="Déposé">Déposé</option>
+                                    <option value="En Cours de Révision">En Cours de Révision</option>
+                                    <option value="En Attente">En Attente</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="id_notes_exam">Notes (facultatif)</label>
+                                <textarea name="notes" id="id_notes_exam" class="form-control" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+                            <button type="submit" class="btn btn-primary">Ajouter Suivi</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+      </div>
+      
+    </div>
+
+    
+
+    <div class="row mt-4">
+      <div class="col-md-12">
+        <div class="card card-warning">
+          <div class="card-header">
+            <h3 class="card-title">Suivi de la Correction des Copies</h3>
+            <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-toggle="modal" data-target="#addCorrectionModal">
+                    <i class="fas fa-plus"></i> Ajouter Suivi
+                </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <table id="correction_tracking_table" class="table table-bordered table-striped">
+              <thead>
+                <tr>
+                  <th>Matière</th>
+                  <th>Professeur</th>
+                  <th>Date Examen</th>
+                  <th>Copies Total</th>
+                  <th>Copies Corrigées</th>
+                  <th>Statut</th>
+                  <th>Dernière MAJ</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for tracking in correction_trackings %}
+                  <tr>
+                    <td>{{ tracking.subject.subject_name }}</td>
+                    <td>{{ tracking.professor.admin.first_name }} {{ tracking.professor.admin.last_name }}</td>
+                    <td>{{ tracking.exam_date|date:"d M Y" }}</td>
+                    <td>{{ tracking.total_copies }}</td>
+                    <td>{{ tracking.corrected_copies }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if tracking.status == 'Terminé' %}badge-success
+                            {% elif tracking.status == 'En correction' %}badge-info
+                            {% else %}badge-secondary {# 'N'est pas pris' #}
+                            {% endif %}">
+                            {{ tracking.status }}
+                        </span>
+                    </td>
+                    <td>{{ tracking.last_updated|date:"d M Y H:i" }}</td>
+                    <td>
+                        <form action="{% url 'admin_update_correction_tracking' tracking.id %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            
+                            <select name="status" class="form-control form-control-sm mt-1" style="width: auto; display: inline-block;">
+                                {% for choice_val, choice_label in tracking.CORRECTION_STATUS_CHOICES %}
+                                    <option value="{{ choice_val }}" {% if tracking.status == choice_val %}selected{% endif %}>{{ choice_label }}</option>
+                                {% endfor %}
+                            </select>
+                            <input type="number" name="corrected_copies" placeholder="Copies corrigées" class="form-control form-control-sm" style="width: auto; display: inline-block;" value="{{ tracking.corrected_copies }}" min="0" {% if tracking.total_copies %}max="{{ tracking.total_copies }}"{% endif %}>
+                            <button type="submit" class="btn btn-sm btn-primary mt-1">Mettre à jour</button>
+                        </form>
+                    </td>
+                  </tr>
+                {% empty %}
+                  <tr><td colspan="9" class="text-center">Aucun suivi de correction en cours.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="addCorrectionModal" tabindex="-1" role="dialog" aria-labelledby="addCorrectionModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addCorrectionModalLabel">Ajouter un Suivi de Correction</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form action="{% url 'admin_add_correction_tracking' %}" method="post">
+                    {% csrf_token %}
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="id_subject">Matière</label>
+                            <select name="subject_id" id="id_subject" class="form-control">
+                                {% for subject in subjects %}
+                                    <option value="{{ subject.id }}">{{ subject.subject_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="id_professor">Professeur</label>
+                            <select name="professor_id" id="id_professor" class="form-control">
+                                {% for professor in professors %}
+                                    <option value="{{ professor.id }}">{{ professor.admin.first_name }} {{ professor.admin.last_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="id_exam_date">Date de l'examen</label>
+                            <input type="date" name="exam_date" id="id_exam_date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="id_total_copies">Nombre total de copies</label>
+                            <input type="number" name="total_copies" id="id_total_copies" class="form-control" min="1" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+                        <button type="submit" class="btn btn-primary">Ajouter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+  </div></section>
+
+{% endblock main_content %}
+
+{% block custom_js %}
+<script src="{% static 'plugins/datatables/jquery.dataTables.min.js' %}"></script>
+<script src="{% static 'plugins/datatables-bs4/js/dataTables.bootstrap4.min.js' %}"></script>
+<script src="{% static 'plugins/datatables-responsive/js/dataTables.responsive.min.js' %}"></script>
+<script src="{% static 'plugins/datatables-responsive/js/responsive.bootstrap4.min.js' %}"></script>
+<script src="{% static 'plugins/datatables-buttons/js/dataTables.buttons.min.js' %}"></script>
+<script src="{% static 'plugins/datatables-buttons/js/buttons.bootstrap4.min.js' %}"></script>
+<script src="{% static 'plugins/jszip/jszip.min.js' %}"></script>
+<script src="{% static 'plugins/pdfmake/pdfmake.min.js' %}"></script>
+<script src="{% static 'plugins/pdfmake/vfs_fonts.js' %}"></script>
+<script src="{% static 'plugins/datatables-buttons/js/buttons.html5.min.js' %}"></script>
+<script src="{% static 'plugins/datatables-buttons/js/buttons.print.min.js' %}"></script>
+<script src="{% static 'plugins/datatables-buttons/js/buttons.colVis.min.js' %}"></script>
+
+<script>
+  $(function () {
+    $("#exam_submissions_table").DataTable({
+      "responsive": true, "lengthChange": false, "autoWidth": false,
+      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+    }).buttons().container().appendTo('#exam_submissions_table_wrapper .col-md-6:eq(0)');
+
+    $("#correction_tracking_table").DataTable({
+      "responsive": true, "lengthChange": false, "autoWidth": false,
+      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+    }).buttons().container().appendTo('#correction_tracking_table_wrapper .col-md-6:eq(0)');
+  });
+</script>
+{% endblock custom_js %}

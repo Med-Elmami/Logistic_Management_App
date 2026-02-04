@@ -1,0 +1,119 @@
+{% extends 'hod_template/base_template.html' %}
+{% load static %} {# Si vous avez des fichiers statiques #}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h2 class="mb-4">{{ page_title }}</h2>
+
+    {# Messages de Django #}
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="card card-primary card-outline mb-4">
+        <div class="card-header">
+            <h3 class="card-title">Add New Planning</h3>
+        </div>
+        <form method="POST" action="{% url 'add_student_planning_save' %}">
+            {% csrf_token %}
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="{{ form.course_id.id_for_label }}">Course/Specialty:</label>
+                            {{ form.course_id }}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.day.id_for_label }}">Day:</label>
+                            {{ form.day }}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.time_slot.id_for_label }}">Time Slot:</label>
+                            {{ form.time_slot }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="{{ form.subject.id_for_label }}">Subject:</label>
+                            {{ form.subject }}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.class_type.id_for_label }}">Class Type:</label>
+                            {{ form.class_type }}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.location.id_for_label }}">Location (Optional):</label>
+                            {{ form.location }}
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.title.id_for_label }}">Title:</label>
+                    {{ form.title }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.description.id_for_label }}">Description:</label>
+                    {{ form.description }}
+                </div>
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-primary">Add Planning</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card card-primary card-outline">
+        <div class="card-header">
+            <h3 class="card-title">Existing Plannings</h3>
+        </div>
+        <div class="card-body table-responsive p-0">
+            <table class="table table-hover text-nowrap">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Course</th>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Subject</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Title</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for planning in plannings %}
+                    <tr>
+                        <td>{{ planning.id }}</td>
+                        <td>{{ planning.course_id.course_name }}</td>
+                        <td>{{ planning.day }}</td>
+                        <td>{{ planning.time_slot }}</td>
+                        <td>{{ planning.subject }}</td>
+                        <td>{{ planning.get_class_type_display }}</td> {# Affiche le libellé du choix #}
+                        <td>{{ planning.location|default:"N/A" }}</td>
+                        <td>{{ planning.title }}</td>
+                        <td>
+                            <a href="{% url 'edit_student_planning' planning.id %}" class="btn btn-info btn-sm">Edit</a>
+                            <a href="{% url 'delete_student_planning' planning.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this planning?');">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="9">No plannings found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock content %}

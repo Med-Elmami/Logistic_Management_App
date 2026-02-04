@@ -1,0 +1,83 @@
+{% extends 'staff_template/base_template.html' %}
+{% block page_title %}
+    Rapport d'Assiduité
+{% endblock page_title %}
+{% block main_content %}
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <h3 class="card-title">Voir le Rapport d'Assiduité</h3>
+                        </div>
+                        <form action="{% url 'staff_view_attendance_report' %}" method="post">
+                            {% csrf_token %}
+                            <div class="card-body">
+                                {% if messages %}
+                                    <div class="form-group">
+                                        {% for message in messages %}
+                                            {% if message.tags == 'error' %}
+                                                <div class="alert alert-danger" style="margin-top:10px">{{ message }}</div>
+                                            {% endif %}
+                                            {% if message.tags == 'success' %}
+                                                <div class="alert alert-success" style="margin-top:10px">{{ message }}</div>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                <div class="form-group">
+                                    <label>Année de Session</label>
+                                    {{ form.session_year_id }}
+                                </div>
+                                <div class="form-group">
+                                    <label>Matière</label>
+                                    {{ form.subject_id }}
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-primary">Générer le Rapport</button>
+                            </div>
+                        </form>
+
+                        {% if attendance_data %}
+                            <div class="card-body">
+                                <h4>Rapport d'Assiduité pour {{ subject.subject_name }} ({{ session_year.session_start_year }} - {{ session_year.session_end_year }})</h4>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Étudiant</th>
+                                                {% for date in all_attendance_dates %}
+                                                    <th>{{ date|date:"d/m" }}</th>
+                                                {% endfor %}
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for record in attendance_data %}
+                                                <tr>
+                                                    <td>{{ record.student.admin.first_name }} {{ record.student.admin.last_name }}</td>
+                                                    {% for status in record.attendance_status %}
+                                                        <td>
+                                                            {% if status == True %}
+                                                                <span class="badge badge-success">P</span> {# Présent #}
+                                                            {% elif status == False %}
+                                                                <span class="badge badge-danger">A</span> {# Absent #}
+                                                            {% else %}
+                                                                <span class="badge badge-secondary">N/A</span> {# Non marqué #}
+                                                            {% endif %}
+                                                        </td>
+                                                    {% endfor %}
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock main_content %}

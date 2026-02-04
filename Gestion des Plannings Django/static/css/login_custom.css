@@ -1,0 +1,235 @@
+/* Importez une police si nécessaire, par exemple 'Poppins' */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(to right bottom, #f0f4f8, #d0e7ed); /* Dégradé de fond */
+    overflow: hidden; /* Pour éviter les barres de défilement dues aux formes */
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 900px; /* Largeur maximale du conteneur global */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    overflow: hidden; /* Pour que les coins arrondis fonctionnent avec les sections */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    display: flex;
+    width: 100%;
+    min-height: 500px; /* Hauteur minimale pour l'ensemble du conteneur */
+}
+
+.login-form-section {
+    flex: 1; /* Prend la moitié de l'espace */
+    padding: 40px;
+    background-color: #fff;
+    position: relative; /* Pour positionner les formes */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* Centrer le contenu horizontalement */
+    text-align: center;
+    z-index: 1; /* Assurer que le contenu est au-dessus des formes */
+}
+
+.app-title {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.app-subtitle {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 300px; /* Largeur max pour le formulaire */
+    text-align: left; /* Aligner les labels et inputs à gauche */
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    color: #555;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    box-sizing: border-box; /* Inclure le padding dans la largeur */
+}
+
+.form-control:focus {
+    border-color: #34A895;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(52, 168, 149, 0.25);
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    font-size: 0.85em;
+    color: #F38C5E;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #34a861f0;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.btn-login:hover {
+    background-color: #2b8c506e;
+}
+
+.arrow-icon {
+    margin-left: 10px;
+    font-size: 1.2em;
+}
+
+.register-link {
+    font-size: 0.9em;
+    color: #777;
+    margin-top: 25px;
+}
+
+.register-link a {
+    color: #F38C5E;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+.login-image-section {
+    flex: 1; /* Prend l'autre moitié de l'espace */
+    background-color: #34A895; /* Couleur de fond verte */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px; /* Ajoute un peu de padding au cas où */
+}
+
+.image-placeholder {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.image-placeholder .placeholder-icon {
+    width: 80px; /* Ajustez la taille de votre icône */
+    height: 80px;
+    fill: currentColor; /* Utilise la couleur du texte parent */
+    margin-bottom: 10px;
+}
+/* Si vous utilisez une image PNG/SVG réelle, remplacez le style de .placeholder-icon par la balise img */
+.image-placeholder img {
+    width: 80px; /* Taille de l'icône dans l'image */
+    height: 80px;
+    margin-bottom: 10px;
+    filter: invert(1); /* Pour que l'icône soit blanche sur fond vert */
+}
+
+/* Styles pour les formes organiques */
+.shape {
+    position: absolute;
+    background-color: #F38C5E; /* Couleur orange */
+    border-radius: 50%;
+    opacity: 0.7;
+    filter: blur(10px); /* Effet de flou */
+    z-index: 0; /* Placer derrière le contenu */
+}
+
+.orange-top-left {
+    width: 120px;
+    height: 120px;
+    top: -40px;
+    left: -40px;
+}
+
+.orange-bottom-right {
+    width: 100px;
+    height: 100px;
+    bottom: -30px;
+    right: -30px;
+}
+
+/* Responsivité */
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column; /* Les sections s'empilent en colonne sur petits écrans */
+    }
+    .login-image-section {
+        min-height: 180px; /* Hauteur réduite pour l'image sur mobile */
+    }
+    .login-wrapper {
+        margin: 20px; /* Un peu de marge sur les petits écrans */
+    }
+}
+
+/* Dans static/css/login_custom.css */
+
+/* ... (votre CSS existant) ... */
+
+.app-logo {
+    margin-bottom: 2px; /* Espace sous le logo */
+    text-align: center; /* Centrer le logo si c'est un block ou pour aligner */
+}
+
+.app-logo .logo-img {
+    max-width: 160px; /* Ajustez la largeur maximale de votre logo */
+    height: auto; /* Maintient le ratio d'aspect */
+    display: block; /* Supprime l'espace sous l'image */
+    margin: 0 auto; /* Centre l'image si elle est plus petite que son conteneur */
+}
+
+/* Vous pouvez supprimer ou adapter le style pour .app-title si vous ne l'utilisez plus */
+/* .app-title {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+} */

@@ -1,0 +1,107 @@
+{# student_management_app/templates/hod_template/edit_student_planning.html #}
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block page_title %}Modifier Planning Étudiant{% endblock %}
+
+{% block content %}
+    <section class="content">
+        <div class="container-fluid">
+
+            {# Affichage des messages #}
+            {% if messages %}
+                <div class="form-group">
+                    <div class="col-12">
+                        {% for message in messages %}
+                            {% if message.tags == "error" %}
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert" style="margin-top: 10px;">
+                                    {{ message }}
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                            {% elif message.tags == "success" %}
+                                <div class="alert alert-success alert-dismissible fade show" role="alert" style="margin-top: 10px;">
+                                    {{ message }}
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-info">
+                        <div class="card-header">
+                            <h3 class="card-title">Modifier le Planning pour l'Étudiant</h3>
+                        </div>
+                        <form action="{% url 'edit_student_planning' planning.id %}" method="post">
+                            {% csrf_token %}
+                            <div class="card-body">
+                                {# Ici, insérez les champs de votre formulaire PlanningForm #}
+                                {# Exemple : #}
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="{{ form.course_id.id_for_label }}">Cours :</label>
+                                            {{ form.course_id }}
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="{{ form.subject.id_for_label }}">Matière :</label>
+                                            {{ form.subject }}
+                                        </div>
+                                        {# Note: Un planning étudiant n'aura pas forcément de "professor" direct si c'est pour l'emploi du temps de l'étudiant #}
+                                        {# Mais si le planning est lié à un cours donné par un professeur, conservez ce champ #}
+                                        <div class="form-group">
+                                            <label for="{{ form.professor.id_for_label }}">Professeur :</label>
+                                            {{ form.professor }}
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="{{ form.day.id_for_label }}">Jour :</label>
+                                            {{ form.day }}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="{{ form.time_slot.id_for_label }}">Créneau Horaire :</label>
+                                            {{ form.time_slot }}
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="{{ form.location.id_for_label }}">Lieu :</label>
+                                            {{ form.location }}
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="{{ form.class_type.id_for_label }}">Type de Cours :</label>
+                                            {{ form.class_type }}
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="{{ form.date.id_for_label }}">Date (si spécifique) :</label>
+                                            {{ form.date }}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="{{ form.title.id_for_label }}">Titre (Optionnel) :</label>
+                                    {{ form.title }}
+                                </div>
+                                <div class="form-group">
+                                    <label for="{{ form.description.id_for_label }}">Description (Optionnel) :</label>
+                                    {{ form.description }}
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button type="edit_planning_for_course" class="btn btn-info">Enregistrer les modifications</button>
+                                <a href="{% url 'manage_course_plannings' %}" class="btn btn-secondary">Annuler</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

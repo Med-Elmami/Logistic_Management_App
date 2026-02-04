@@ -1,0 +1,87 @@
+{% extends 'staff_template/base_template.html' %}
+{% block page_title %}
+    Prendre l'Assiduité
+{% endblock page_title %}
+{% block main_content %}
+    <section class="content">
+        <div class="container-fluid">
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <h3 class="card-title">Prendre l'Assiduité</h3>
+                        </div>
+                        <form action="{% url 'staff_take_attendance' %}" method="post">
+                            {% csrf_token %}
+                            <div class="card-body">
+                                {% include 'includes/messages.html' %}
+                                <div class="form-group">
+                                    <label>Année de Session</label>
+                                    {{ form.session_year_id }}
+                                </div>
+                                <div class="form-group">
+                                    <label>Date d'Assiduité</label>
+                                    {{ form.attendance_date }}
+                                </div>
+                                <div class="form-group">
+                                    <label>Matière</label>
+                                    {{ form.subject_id }}
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-primary">Prendre l'Assiduité</button>
+                            </div>
+                        </form>
+                    </div>
+                    </div>
+            </div>
+
+            {% if student_forms %}
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <h3 class="card-title">Marquer la Présence pour {{ subject_name }} le {{ attendance_date }}</h3>
+                        </div>
+                        <div class="card-body">
+                            <form action="{% url 'staff_save_attendance' %}" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="attendance_obj_id" value="{{ attendance_obj_id }}">
+                                <table class="table table-hover table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>ID Étudiant</th>
+                                            <th>Prénom</th>
+                                            <th>Nom</th>
+                                            <th>Spécialité</th>
+                                            <th>Présence</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for student_form in student_forms %}
+                                        <tr>
+                                            <td>{{ student_form.student_obj.admin.id }}</td>
+                                            <td>{{ student_form.student_obj.admin.first_name }}</td>
+                                            <td>{{ student_form.student_obj.admin.last_name }}</td>
+                                            <td>{{ student_form.student_obj.course_id.course_name }}</td>
+                                            <td>
+                                                {{ student_form.status }} 
+                                                {{ student_form.student_id }} 
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                                <div class="card-footer">
+                                    <button type="submit" class="btn btn-success">Enregistrer l'Assiduité</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+        </div></section>
+{% endblock main_content %}
